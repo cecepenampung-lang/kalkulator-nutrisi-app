@@ -9,7 +9,8 @@ on:
 jobs:
   build-android:
     name: Build APK and AAB (Capacitor + AdMob)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest      env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
 
     steps:
       - name: Checkout repository
@@ -63,12 +64,12 @@ jobs:
         run: ./gradlew assembleDebug
 
       - name: Decode Release Keystore (if configured in GitHub Secrets)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/release-keystore.jks
 
       - name: Build Release APK & AAB (if keystore provided)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         working-directory: android
         env:
           ANDROID_KEYSTORE_PATH: release-keystore.jks
@@ -78,7 +79,7 @@ jobs:
         run: ./gradlew assembleRelease bundleRelease
 
       - name: Build Unsigned Release AAB (when keystore not yet added)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 == '' }}
+        if: env.HAS_KEYSTORE != 'true'
         working-directory: android
         run: ./gradlew bundleRelease
 
@@ -95,7 +96,7 @@ jobs:
           path: android/app/build/outputs/bundle/release/*.aab
 
       - name: Upload Signed Release APK (if built)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: nutrition-calculator-release-apk
