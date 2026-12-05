@@ -19,11 +19,10 @@ Target Repository: `https://github.com/andi160386/nutrition-calculator`
 
 ---
 
-## Cara Memindahkan ke `andi160386/nutrition-calculator` (Dari iPhone)
+## Cara Memindahkan ke `andi160386/nutrition-calculator`
 
-1. Ekstrak file ZIP ini di aplikasi **Files** iPhone.
-2. Buka repository **`https://github.com/andi160386/nutrition-calculator`** di Safari (atau aplikasi **Working Copy** / **GitHub Mobile**).
-3. Unggah seluruh isi folder hasil ekstrak ke branch `main` (pastikan folder tersembunyi `.github/workflows/android-build.yml` dan `.env.example` ikut terunggah).
+1. **Langsung dari Google AI Studio:** Hubungkan repository **`https://github.com/andi160386/nutrition-calculator`** lewat menu **GitHub** di bilah atas Google AI Studio lalu lakukan *push* ke branch `main`.
+2. **Atau via Ekspor ZIP (dari iPhone):** Unduh proyek dari menu **Download / Export** Google AI Studio, ekstrak di aplikasi **Files**, lalu unggah seluruh isi folder ke branch `main` (pastikan `.github/workflows/android-build.yml` dan `.env.example` ikut terunggah).
 
 ---
 

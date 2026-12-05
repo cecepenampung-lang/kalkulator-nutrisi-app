@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Capacitor } from '@capacitor/core';
+import { useState } from 'react';
 import {
   BookmarkPlus,
   Calculator,
   Download,
-  FileArchive,
   Gift,
   History,
   Plus,
@@ -255,84 +253,6 @@ export function SettingsView({
   sessionAdFreeByReward,
 }: SettingsViewProps) {
   const admobConfig = resolveAdMobConfig();
-  const [zipFile, setZipFile] = useState<File | null>(null);
-  const [zipBlobUrl, setZipBlobUrl] = useState<string | null>(null);
-  const [zipAvailable, setZipAvailable] = useState(false);
-  const [zipStatus, setZipStatus] = useState<string>('');
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || Capacitor.isNativePlatform()) return;
-    let active = true;
-    let objectUrl: string | null = null;
-
-    (async () => {
-      try {
-        const res = await fetch('/kalkulator-github.zip', {
-          cache: 'no-store',
-        });
-        if (!res.ok) return;
-        const buf = await res.arrayBuffer();
-        if (!active || buf.byteLength < 4) return;
-        const header = new Uint8Array(buf, 0, 4);
-        // Check ZIP magic signature: 'PK\x03\x04'
-        if (header[0] !== 0x50 || header[1] !== 0x4b) return;
-
-        const blob = new Blob([buf], { type: 'application/zip' });
-        objectUrl = URL.createObjectURL(blob);
-        setZipBlobUrl(objectUrl);
-        setZipFile(
-          new File([blob], 'kalkulator-github.zip', {
-            type: 'application/zip',
-          })
-        );
-        setZipAvailable(true);
-      } catch {
-        // Ignore if unavailable
-      }
-    })();
-
-    return () => {
-      active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, []);
-
-  const handleDownloadSourceZip = async () => {
-    try {
-      if (
-        zipFile &&
-        typeof navigator !== 'undefined' &&
-        typeof navigator.share === 'function' &&
-        typeof navigator.canShare === 'function' &&
-        navigator.canShare({ files: [zipFile] })
-      ) {
-        await navigator.share({
-          files: [zipFile],
-          title: 'kalkulator-github.zip',
-        });
-        setZipStatus('Pilih "Simpan ke File" (Save to Files) di iPhone.');
-        return;
-      }
-
-      const url = zipBlobUrl || '/kalkulator-github.zip';
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'kalkulator-github.zip';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setZipStatus('Unduhan kalkulator-github.zip dimulai.');
-    } catch {
-      const url = zipBlobUrl || '/kalkulator-github.zip';
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'kalkulator-github.zip';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  };
-
   return (
     <section className="space-y-4">
       <div className="mobile-panel rounded-2xl overflow-hidden">
@@ -542,46 +462,6 @@ export function SettingsView({
           </div>
         </div>
       </div>
-
-      {zipAvailable && (
-        <div className="mobile-panel rounded-2xl overflow-hidden">
-          <div className="glossy-section-bar px-4 py-3 text-white flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <FileArchive className="w-4 h-4 text-[#86EFAC]" />
-              <h2 className="text-sm font-bold">
-                Ekspor Source Code GitHub (ZIP)
-              </h2>
-            </div>
-            <span className="text-[11px] font-mono text-blue-100">
-              kalkulator-github.zip
-            </span>
-          </div>
-
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="text-xs text-slate-600 space-y-1">
-              <div className="font-bold text-[#0F294A]">
-                Arsip lengkap untuk repository andi160386/nutrition-calculator
-              </div>
-              <div>
-                Berisi src/, android/, capacitor.config.ts, AdMob, GitHub
-                Actions, dan dokumentasi (tanpa node_modules atau secret).
-              </div>
-              {zipStatus && (
-                <div className="text-[#15803D] font-semibold">{zipStatus}</div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleDownloadSourceZip}
-              className="glossy-green-btn h-11 px-4 rounded-xl text-xs sm:text-sm font-bold text-white inline-flex items-center justify-center gap-2 shrink-0"
-            >
-              <Download className="w-4 h-4" />
-              <span>Unduh kalkulator-github.zip</span>
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

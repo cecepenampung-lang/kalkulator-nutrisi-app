@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   build-android:
@@ -31,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: TypeScript check (lint)
+        run: npm run lint
+
       - name: Sync AdMob App ID into Android resources (if configured)
         if: ${{ vars.VITE_ADMOB_ANDROID_APP_ID != '' }}
         env:
@@ -55,7 +59,9 @@ jobs:
           VITE_ADMOB_BANNER_ID: ${{ vars.VITE_ADMOB_BANNER_ID || '' }}
           VITE_ADMOB_INTERSTITIAL_ID: ${{ vars.VITE_ADMOB_INTERSTITIAL_ID || '' }}
           VITE_ADMOB_REWARDED_ID: ${{ vars.VITE_ADMOB_REWARDED_ID || '' }}
-        run: npm run android:sync
+        run: |
+          rm -f public/*.zip
+          npm run android:sync
 
       - name: Make Gradle wrapper executable
         run: chmod +x android/gradlew
@@ -89,12 +95,14 @@ jobs:
         with:
           name: nutrition-calculator-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
 
       - name: Upload Release AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: nutrition-calculator-release-aab
           path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
 
       - name: Upload Signed Release APK (if built)
         if: env.HAS_KEYSTORE == 'true'
@@ -102,3 +110,4 @@ jobs:
         with:
           name: nutrition-calculator-release-apk
           path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn
