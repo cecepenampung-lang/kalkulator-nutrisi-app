@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NUTRITION CALCULATOR</string>
+    <string name="title_activity_main">NUTRITION CALCULATOR</string>
+    <string name="package_name">com.nutricalc.app</string>
+    <string name="custom_url_scheme">com.nutricalc.app</string>
+    <!-- Google AdMob App ID: Test ID default. Ganti dengan App ID AdMob asli sebelum rilis Play Store -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

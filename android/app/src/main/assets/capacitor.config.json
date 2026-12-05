@@ -1,0 +1,17 @@
+{
+	"appId": "com.nutricalc.app",
+	"appName": "NUTRITION CALCULATOR",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#E6F0FC"
+	},
+	"plugins": {
+		"AdMob": {
+			"appId": "ca-app-pub-3940256099942544~3347511713"
+		}
+	}
+}

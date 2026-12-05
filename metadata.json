@@ -1,0 +1,6 @@
+{
+  "name": "Nutrition Calculator",
+  "description": "Calculate raw material nutrient contributions and compare Actual Recipe against Planned Recipe (PR) with real-time 4-decimal precision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

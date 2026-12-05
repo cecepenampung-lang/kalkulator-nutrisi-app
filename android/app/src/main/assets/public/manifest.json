@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "NUTRITION CALCULATOR",
+  "short_name": "NUTRI CALC",
+  "description": "Kalkulator nutrisi bahan baku pakan untuk menghitung kontribusi nutrisi dan membandingkan Actual Recipe dengan Planned Recipe (PR).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0d67d1",
+  "background_color": "#ffffff",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

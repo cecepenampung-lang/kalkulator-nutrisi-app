@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #e6f0fc;
+    color: #0f294a;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Remove browser number input spinners for cleaner spreadsheet entry */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light blue mobile-first nutrition app backdrop */
+.nutrition-canvas {
+  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 36%, #f8fbff 100%);
+}
+
+/* Glossy Bright Blue Header & Panel Bar */
+.glossy-header {
+  background: linear-gradient(180deg, #1b87f5 0%, #0d67d1 55%, #0950ab 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 10px rgba(9, 80, 171, 0.22);
+}
+
+.glossy-section-bar {
+  background: linear-gradient(180deg, #1a7fe8 0%, #0b5ec2 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Glossy Buttons */
+.glossy-green-btn {
+  background: linear-gradient(180deg, #2ed46a 0%, #19a34a 55%, #138039 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 6px rgba(19, 128, 57, 0.28);
+}
+
+.glossy-blue-btn {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(15, 41, 74, 0.08);
+}
+
+/* White rounded panel */
+.mobile-panel {
+  background-color: #ffffff;
+  border: 1px solid #bfd8f8;
+  box-shadow: 0 2px 8px rgba(13, 103, 209, 0.07);
+}
+
+/* Windows Calculator key physics */
+.fluent-key {
+  box-shadow: 0 1px 0 rgba(15, 41, 74, 0.08);
+  transition:
+    background-color 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 80ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fluent-key:active {
+  transform: scale(0.97);
+}
+
+/* Safe area support for iPhone notch & home indicator */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  body,
+  .nutrition-canvas {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f294a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .mobile-panel {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-table-wrapper {
+    overflow: visible !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .print-input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}
