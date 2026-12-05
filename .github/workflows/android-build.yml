@@ -9,7 +9,8 @@ on:
 jobs:
   build-android:
     name: Build APK and AAB (Capacitor + AdMob)
-    runs-on: ubuntu-latest      env:
+    runs-on: ubuntu-latest      
+    env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
 
     steps:
